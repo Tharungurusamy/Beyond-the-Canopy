@@ -1,0 +1,24 @@
+# Python / environments
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Secrets & credentials
+.env
+kaggle.json
+*.key
+
+# Large model checkpoints (>100 MB exceeds GitHub limit)
+best-checkpoint/
+best-checkpoint.tar.zst
+best-checkpoint.tgz
+*.safetensors
+*.tar.zst
+*.tgz
+*.zip
+
+# Downloaded / temporary media
+bird_audio/
+augmented_audio/
+wildlife_data/

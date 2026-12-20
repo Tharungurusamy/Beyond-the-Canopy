@@ -1,0 +1,7 @@
+adaption>=0.21.0
+librosa>=0.11.0
+numpy>=2.0.0
+requests>=2.32.0
+soundfile>=0.13.0
+tqdm>=4.60.0
+zstandard>=0.25.0
