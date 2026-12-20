@@ -1,0 +1,298 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/inter/wght-italic.css"; /* scientific names */
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+/* Canopy at Night. Every colour in the app comes from this file. */
+/* .dark re-applies these inside the light theme, for marks drawn on photos and spectrograms. */
+:root,
+.dark {
+  color-scheme: dark;
+
+  --canvas: #0b1410;
+  --surface: #111c17;
+  --raised: #17241e;
+  --overlay: #1d2c25;
+  --line: rgba(232, 239, 234, 0.08);
+  --line-hover: rgba(232, 239, 234, 0.14);
+  --edge: rgba(232, 239, 234, 0.06);
+  --scrim: rgba(5, 10, 8, 0.64);
+
+  --ink: #e8efea;
+  --ink-secondary: #9fb3a8;
+  --ink-muted: #6b7f74; /* disabled states and decoration only */
+
+  --moss: #8bc48a; /* primary actions, focus and logo only */
+  --moss-hover: #9ed09d;
+  --moss-active: #79b378;
+  --on-moss: #0b1410;
+
+  --known: #009e73;
+  --unknown: #e69f00;
+  --uncertain: #56b4e9;
+  --implausible: #d55e00;
+  --noise: #6b7f74;
+
+  --cluster-1: #0072b2;
+  --cluster-2: #cc79a7;
+  --cluster-3: #f0e442;
+
+  --elevation-overlay: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+
+  /* Theme-independent: glass stays dark, data ramps never change. */
+  --glass: rgba(29, 44, 37, 0.82);
+  --glass-line: rgba(232, 239, 234, 0.14);
+  --glass-ink: #e8efea;
+  --glass-ink-secondary: #9fb3a8;
+
+  --magma-0: #000004;
+  --magma-1: #1c1044;
+  --magma-2: #4f127b;
+  --magma-3: #812581;
+  --magma-4: #b5367a;
+  --magma-5: #e55064;
+  --magma-6: #fb8761;
+  --magma-7: #fec287;
+  --magma-8: #fcfdbf;
+
+  --viridis-0: #440154;
+  --viridis-1: #472d7b;
+  --viridis-2: #3b528b;
+  --viridis-3: #2c728e;
+  --viridis-4: #21918c;
+  --viridis-5: #28ae80;
+  --viridis-6: #5ec962;
+  --viridis-7: #addc30;
+  --viridis-8: #fde725;
+}
+
+/* Daylight. Outcome hues are deepened so icons keep 3:1 on white. */
+.light {
+  color-scheme: light;
+
+  --canvas: #eef3f0;
+  --surface: #fafcfb;
+  --raised: #ffffff;
+  --overlay: #e3ebe6;
+  --line: rgba(18, 32, 26, 0.12);
+  --line-hover: rgba(18, 32, 26, 0.24);
+  --edge: #ffffff;
+  --scrim: rgba(18, 32, 26, 0.32);
+
+  --ink: #12201a;
+  --ink-secondary: #4a5f54;
+  --ink-muted: #8a9a91;
+
+  --moss: #35703a;
+  --moss-hover: #2c6031;
+  --moss-active: #234f28;
+  --on-moss: #ffffff;
+
+  --known: #007a59;
+  --unknown: #a86f00;
+  --uncertain: #1f78b4;
+  --implausible: #b34e00;
+  --noise: #5f7268;
+
+  --cluster-2: #b0558a;
+  --cluster-3: #8f8600;
+
+  --elevation-overlay: 0 8px 24px -12px rgba(18, 32, 26, 0.24);
+}
+
+@theme inline {
+  /* Drop Tailwind's palette so an off-token colour cannot compile. */
+  --color-*: initial;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-overlay: var(--overlay);
+  --color-line: var(--line);
+  --color-line-hover: var(--line-hover);
+  --color-scrim: var(--scrim);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-moss: var(--moss);
+  --color-moss-hover: var(--moss-hover);
+  --color-moss-active: var(--moss-active);
+  --color-on-moss: var(--on-moss);
+  --color-known: var(--known);
+  --color-unknown: var(--unknown);
+  --color-uncertain: var(--uncertain);
+  --color-implausible: var(--implausible);
+  --color-noise: var(--noise);
+  --color-cluster-1: var(--cluster-1);
+  --color-cluster-2: var(--cluster-2);
+  --color-cluster-3: var(--cluster-3);
+  --color-glass: var(--glass);
+  --color-glass-line: var(--glass-line);
+  --color-glass-ink: var(--glass-ink);
+  --color-glass-ink-secondary: var(--glass-ink-secondary);
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --text-*: initial;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 13px;
+  --text-sm--line-height: 20px;
+  --text-base: 14px;
+  --text-base--line-height: 24px;
+  --text-md: 15px;
+  --text-md--line-height: 26px;
+  --text-lg: 16px;
+  --text-lg--line-height: 24px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 28px;
+  --text-2xl--line-height: 36px;
+  --text-title: 32px;
+  --text-title--line-height: 40px;
+  --text-3xl: 44px;
+  --text-3xl--line-height: 48px;
+
+  --radius-*: initial;
+  --radius-tag: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+
+  --shadow-*: initial;
+  --shadow-edge: inset 0 1px 0 var(--edge);
+  --shadow-overlay: inset 0 1px 0 var(--edge), var(--elevation-overlay);
+  --shadow-glow-unknown: 0 0 16px -4px color-mix(in srgb, var(--unknown) 48%, transparent);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-fade-in: fade-in 200ms var(--ease-out);
+  --animate-fade-out: fade-out 150ms var(--ease-out);
+  --animate-drawer-in: drawer-in 250ms var(--ease-out);
+  --animate-drawer-out: drawer-out 200ms var(--ease-out);
+  --animate-drawer-left-in: drawer-left-in 250ms var(--ease-out);
+  --animate-drawer-left-out: drawer-left-out 200ms var(--ease-out);
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-rise: rise 250ms var(--ease-out) backwards;
+  --animate-grow: grow 250ms var(--ease-out);
+  --animate-needle: needle 600ms var(--ease-out);
+  --animate-pulse-mark: pulse-mark 500ms ease-out 3;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+  }
+  @keyframes fade-out {
+    to { opacity: 0; }
+  }
+  @keyframes drawer-in {
+    from { transform: translateX(100%); }
+  }
+  @keyframes drawer-out {
+    to { transform: translateX(100%); }
+  }
+  @keyframes drawer-left-in {
+    from { transform: translateX(-100%); }
+  }
+  @keyframes drawer-left-out {
+    to { transform: translateX(-100%); }
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+  }
+  @keyframes needle {
+    from { transform: rotate(0deg); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(4px); }
+  }
+  @keyframes pulse-mark {
+    50% { opacity: 0.25; }
+  }
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--overlay) transparent;
+  }
+  body {
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  button:not(:disabled), [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--moss) 32%, transparent);
+  }
+}
+
+/* Every number on screen uses this. */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@utility section-label {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+@utility text-glow-unknown {
+  text-shadow: 0 0 24px color-mix(in srgb, var(--unknown) 48%, transparent);
+}
+
+/* Toasts sit above the sticky action bar on pages that have one. */
+:root:has([data-action-bar]) {
+  --toast-bottom: 104px;
+}
+
+/* Children fade in one after another, 40ms apart. */
+@utility stagger-in {
+  & > * {
+    animation: var(--animate-rise);
+  }
+  & > :nth-child(2) { animation-delay: 40ms; }
+  & > :nth-child(3) { animation-delay: 80ms; }
+  & > :nth-child(4) { animation-delay: 120ms; }
+  & > :nth-child(n + 5) { animation-delay: 160ms; }
+}
+
+@utility focus-ring {
+  outline: 0 solid var(--moss); /* colour set at rest so the ring does not fade in */
+  &:focus-visible {
+    outline: 2px solid var(--moss);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

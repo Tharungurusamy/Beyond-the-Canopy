@@ -1,0 +1,9 @@
+node_modules
+dist
+*.local
+.env
+.playwright-mcp
+backend/.venv
+backend/data
+backend/media
+backend/__pycache__
