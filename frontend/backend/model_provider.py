@@ -246,8 +246,9 @@ class LocalLoraProvider:
 
     def __init__(self, base_model_name: str, adapter_path: Path, fallback: AcousticCentroidProvider) -> None:
         try:
+            import json
             import torch
-            from peft import PeftModel
+            from peft import LoraConfig, PeftModel
             from transformers import AutoModelForCausalLM, AutoTokenizer
         except ImportError as exc:
             raise RuntimeError(
@@ -266,7 +267,19 @@ class LocalLoraProvider:
             device_map="auto",
             trust_remote_code=True,
         )
-        self.model = PeftModel.from_pretrained(base, str(adapter_path))
+        try:
+            self.model = PeftModel.from_pretrained(base, str(adapter_path))
+        except TypeError as exc:
+            # Handle custom trainer keys (e.g. moe_hybrid_shared_lora) present in Adaption's adapter_config.json.
+            cfg_file = adapter_path / "adapter_config.json"
+            if not cfg_file.exists():
+                raise
+            raw_cfg = json.loads(cfg_file.read_text(encoding="utf-8"))
+            allowed_keys = set(LoraConfig.__dataclass_fields__.keys())
+            filtered_cfg = {k: v for k, v in raw_cfg.items() if k in allowed_keys}
+            peft_cfg = LoraConfig(**filtered_cfg)
+            self.model = PeftModel.from_pretrained(base, str(adapter_path), config=peft_cfg)
+            _ = exc
         self.model.eval()
         self.torch = torch
 
